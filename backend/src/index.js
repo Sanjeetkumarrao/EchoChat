@@ -1,7 +1,11 @@
 import express from "express";
-const app = express();
-const port = 3000;
+import "dotenv/config";
 
-app.listen(port, () => {
-  console.log(`Server is running on port: ${port}`);
+import {connectDB} from "./lib/db.js";
+const app = express();
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+  connectDB();
+  console.log(`Server is running on port: ${PORT}`);
 });
