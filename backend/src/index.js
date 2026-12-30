@@ -3,6 +3,7 @@ import "dotenv/config";
 import fs from "fs";
 import path from "path";
 import cors from "cors";
+import job from "./lib/cron.js";
 
 import {connectDB} from "./lib/db.js";
 
@@ -37,4 +38,6 @@ if(fs.existsSync(publicDir)) {
 app.listen(PORT, () => {
   connectDB();
   console.log(`Server is running on port: ${PORT}`);
+
+  if (process.env.NODE_ENV === "production") job.start();
 });
