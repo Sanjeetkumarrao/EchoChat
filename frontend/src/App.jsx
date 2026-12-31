@@ -2,15 +2,22 @@ import {WallpaperProvider} from "./context/WallpaperContext.jsx";
 import {ThemeProvider} from "./context/ThemeContext.jsx";
 import AuthPage from "./pages/AuthPage.jsx";
 import ChatPage from "./pages/ChatPage.jsx";
-import { Route, Routes } from "react-router";
+import { Navigate, Route, Routes } from "react-router";
+import { useAuth } from "@clerk/react";
 
 function App() {
+  const { isSignedIn, isLoaded } = useAuth();
+
+  if(!isLoaded) return <p>Loading...</p>
   return (
     <ThemeProvider>
       <WallpaperProvider>
         <Routes>
-          <Route path="/" element={<ChatPage />} />
-          <Route path="/auth" element={<AuthPage/>} />
+          <Route path="/" element={isSignedIn ? <ChatPage /> : <Navigate to={"/auth"} replace />} />
+          <Route
+            path="/auth"
+            element={!isSignedIn ? <AuthPage /> : <Navigate to={"/"} replace />}
+          />
         </Routes>
       </WallpaperProvider>
     </ThemeProvider>
