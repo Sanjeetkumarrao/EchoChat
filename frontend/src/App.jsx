@@ -1,26 +1,17 @@
 import {WallpaperProvider} from "./context/WallpaperContext.jsx";
-import {ThemeProvider} from "./context/ThemeContext.jsx"; 
-import { Show, SignInButton, SignUpButton, UserButton } from '@clerk/react'
-
-import { Button } from '@heroui/react';
+import {ThemeProvider} from "./context/ThemeContext.jsx";
+import AuthPage from "./pages/AuthPage.jsx";
+import ChatPage from "./pages/ChatPage.jsx";
+import { Route, Routes } from "react-router";
 
 function App() {
   return (
     <ThemeProvider>
       <WallpaperProvider>
-        <h1>EchoChat</h1>
-        <Button>
-          My Button
-        </Button>
-          <header>
-            <Show when="signed-out">
-              <SignInButton mode="modal" />
-              <SignUpButton mode="modal" />
-            </Show>
-            <Show when="signed-in">
-              <UserButton />
-            </Show>
-          </header>
+        <Routes>
+          <Route path="/" element={<ChatPage />} />
+          <Route path="/auth" element={<AuthPage/>} />
+        </Routes>
       </WallpaperProvider>
     </ThemeProvider>
   )
